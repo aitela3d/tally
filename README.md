@@ -6,9 +6,10 @@
 
 <p align="center">
   <b>Habits, to-dos and goals in one calm app for the Mac and the iPhone.</b><br>
-  Streaks that cannot be cheated, goals for a year, a month and a week, notes, sleep and a jar of achievements.<br>
+  Streaks that do not let you edit the past, goals for a year, a month and a week, notes, sleep and a jar of achievements.<br>
   Works offline, no account, no notifications. English and Russian.<br>
-  <sub>Designed by me, built with Claude Code · <a href="#how-it-was-made">how it was made</a> · <a href="docs/SPEC.md">product spec</a></sub>
+  <sub>Designed by me, built with Claude Code · <a href="#how-it-was-made">how it was made</a> · <a href="docs/SPEC.md">product spec</a><br>
+  Tally in 9 pages (PDF): <a href="docs/tally-en.pdf">English</a>, <a href="docs/tally-ru.pdf">Russian</a></sub>
 </p>
 
 <p align="center">
@@ -158,7 +159,8 @@ tests run in the engine of Safari in both layouts.
 ## How it was made
 
 I designed Tally: the idea, the [rules](docs/SPEC.md) and the decisions along the way. I chose the look out of three mock-ups and the sounds after
-several rounds of listening. Claude Code (Claude Opus 5.6) wrote the code and the tests. It took one evening from the finished spec to the installed app.
+several rounds of listening. Claude Code (Claude Opus 5.6) wrote the code and the tests.
+The same story with pictures, in 9 pages: [English](docs/tally-en.pdf), [Russian](docs/tally-ru.pdf).
 
 ## License
 
