@@ -1,0 +1,86 @@
+name: Tally
+
+options:
+  bundleIdPrefix: app.tally
+  deploymentTarget:
+    macOS: "27.0"
+  developmentLanguage: ru
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
+    ARCHS: arm64
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_HARDENED_RUNTIME: NO
+    # A stable signature: access to the key and the folder with entries survive a rebuild.
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "Apple Development"
+    DEVELOPMENT_TEAM: 4QPQUUL7W2
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  Tally:
+    type: application
+    platform: macOS
+    sources:
+      - path: mac/App
+      - path: mac/Assets.xcassets
+      - path: dist/mac
+        type: folder
+        buildPhase: resources
+    info:
+      path: mac/Info.plist
+      properties:
+        CFBundleDisplayName: Tally
+        CFBundleDevelopmentRegion: ru
+        CFBundleLocalizations: [ru, en]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "Sounds: Material Design Sound, © Google, CC BY 4.0"
+    entitlements:
+      path: mac/Tally.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-write: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tally.Tally
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_NAME: Tally
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
+        ENABLE_USER_SELECTED_FILES: readwrite
+        COMBINE_HIDPI_IMAGES: YES
+
+  TallyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: mac/Tests
+      - path: mac/App/Vault.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tally.TallyTests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Tally:
+    build:
+      targets:
+        Tally: all
+        TallyTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [TallyTests]
