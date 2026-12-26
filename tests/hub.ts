@@ -20,7 +20,7 @@ export class FakeHub {
   fetch = (async (url: string, init: RequestInit) => {
     const path = url.replace('https://api.github.com', ''), h = init.headers as Record<string, string>, what = `${init.method} ${path}`
     this.log.push(what)
-    if (url.includes(KEY) || String(init.body ?? '').includes(KEY)) throw new Error('ключ попал в запрос')
+    if (url.includes(KEY) || String(init.body ?? '').includes(KEY)) throw new Error('the key got into a request')
     if (this.offline) throw new TypeError('network')
     const reply = (status: number, body: unknown = {}, headers: Record<string, string> = {}) => new Response(status === 304 ? null : body instanceof Uint8Array ? new Blob([body as BlobPart]) : JSON.stringify(body), { status, headers })
     if (this.next && (!this.next.on || this.next.on.test(what))) { const n = this.next; if (!n.times || --n.times <= 0) this.next = null; return reply(n.status, {}, n.headers) }
@@ -60,6 +60,6 @@ export class FakeHub {
       this.files.delete(put[1]!); this.save()
       return reply(200)
     }
-    throw new Error('неизвестный запрос ' + what)
+    throw new Error('unknown request ' + what)
   }) as typeof fetch
 }
